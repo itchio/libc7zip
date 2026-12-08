@@ -82,27 +82,27 @@ async function buildUpstream() {
     const urlPrefix = "https://7-zip.org/a";
     const installerSpecs = {
       "386": {
-        name: "7z2603.msi",
+        name: "7z2606.msi",
         isExe: false,
         hashes: {
-          sha1: `7b80ca4b583aa9ba4f99089541c9ba0f6cc91c46 *7z2603.msi`,
-          sha256: `23b5a8843b09db629b6f6a63364bae5430f66d6ecd4b38e11e1661bfaff5d2c6 *7z2603.msi`
+          sha1: `496d9ee41c6f23296451d4c005f021b0e3fd8221 *7z2606.msi`,
+          sha256: `1b3694f6f1449fb5ee98cbdae5b3dcce4a86e7f4929e8543dc28b89b55b89187 *7z2606.msi`
         }
       },
       "amd64": {
-        name: "7z2603-x64.msi",
+        name: "7z2606-x64.msi",
         isExe: false,
         hashes: {
-          sha1: `f09d573e0c79e744dbdb3c37f79dec45b375c947 *7z2603-x64.msi`,
-          sha256: `c0680064d698a62dd4a5a47f403db356a6531a5473e4c4b1d090ea2590513926 *7z2603-x64.msi`
+          sha1: `710ee52cd65525190504b3fff12e511a41d73f41 *7z2606-x64.msi`,
+          sha256: `6dc822569e777d9a3ecd5ffcbc22b55600af87e6c5d9810a64e8566cf5a4af9f *7z2606-x64.msi`
         }
       },
       "arm64": {
-        name: "7z2603-arm64.exe",
+        name: "7z2606-arm64.exe",
         isExe: true,
         hashes: {
-          sha1: `c0674e36b8596565c4c0f6d2e5e18907ee58a261 *7z2603-arm64.exe`,
-          sha256: `e22ce71c11dcf503c448fe51e56f41830eb4e1344fa5c7731ae63bce533a8e8e *7z2603-arm64.exe`
+          sha1: `804a0acd390084fa53e727f138c20b5f49da0f8e *7z2606-arm64.exe`,
+          sha256: `036a00d478ef81f4b4b85fb37b0f934d558341f3f51aa7d36d2a26454740e625 *7z2606-arm64.exe`
         }
       }
     }
@@ -122,9 +122,9 @@ async function buildUpstream() {
     }
   } else {
     // Official 7-zip source (replaces unmaintained p7zip)
-    const sourceUrl = `https://7-zip.org/a/7z2603-src.tar.xz`;
-    const sha1 = `a48b1d61b3704fcd70db2ea6d3c85ffc8a09707a *source.tar.xz`;
-    const sha256 = `9cbde5099c6deb73691b0579063da5827522ccbbcba3f0020fd04e8c8c16c0d4 *source.tar.xz`;
+    const sourceUrl = `https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.tar.xz`;
+    const sha1 = `d616cf1b23c24d1b35712a09e57cc7b62b5c1ac2 *source.tar.xz`;
+    const sha256 = `a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4 *source.tar.xz`;
 
     await run(`curl -L ${sourceUrl} > source.tar.xz`);
     checkHashes({sha1, sha256});
