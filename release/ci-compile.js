@@ -163,6 +163,19 @@ async function buildUpstream() {
       // Linux uses GCC makefile
       makefile = "cmpl_gcc.mak";
       outputDir = "b/g";
+
+      // Upstream builds with -Werror, and GCC 16's -Warray-bounds reports false
+      // positives in 7-zip's inlined COM refcounting, so keep it as a warning
+      const gccMakFile = "source/CPP/7zip/7zip_gcc.mak";
+      const fs = require("fs");
+      fs.chmodSync(gccMakFile, 0o644);
+      const gccWarnFlags = "CFLAGS_WARN_WALL = -Werror -Wall -Wextra";
+      const gccMak = fs.readFileSync(gccMakFile, "utf8");
+      if (!gccMak.includes(gccWarnFlags)) {
+        throw new Error(`${gccMakFile} no longer contains "${gccWarnFlags}", update the patch`);
+      }
+      fs.writeFileSync(gccMakFile, gccMak.replace(gccWarnFlags, `${gccWarnFlags} -Wno-error=array-bounds`));
+      log(`patched ${gccMakFile} to not fail on -Warray-bounds`);
     }
 
     await inDir("source/CPP/7zip/Bundles/Format7zF", async function() {
