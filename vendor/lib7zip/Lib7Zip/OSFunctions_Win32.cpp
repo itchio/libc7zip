@@ -16,7 +16,6 @@
 using namespace NWindows;
 
 #include "HelperFuncs.h"
-#include "SelfPath.h"
 #include "7ZipFunctions.h"
 #include "7ZipDllHandler.h"
 
@@ -95,11 +94,26 @@ wstring GetHandlerPath(void * pHandler)
 
 HMODULE Load7ZLibrary(const wstring & library)
 {
-    auto absolute_library = DirName(SelfPath()) + kSeparator + NarrowString(library) + ".dll";
-    auto wabsolute_library = WidenString(absolute_library);
-	HMODULE pModule = LoadLibrary(wabsolute_library.c_str());
+    const DWORD self_path_size = 32768;
+    wchar_t *self_path = new wchar_t[self_path_size];
+    DWORD self_path_len = GetModuleFileNameW(NULL, self_path, self_path_size);
+    wstring absolute_library(self_path, self_path_len);
+    delete[] self_path;
+
+    size_t pos = absolute_library.rfind(L"\\");
+    if (self_path_len == 0 || self_path_len == self_path_size || pos == wstring::npos) {
+        fprintf(stderr, "Could not find the folder to load the 7-zip library from\n");
+        fflush(stderr);
+        return NULL;
+    }
+    absolute_library.resize(pos);
+    absolute_library += L"\\" + library + L".dll";
+
+    HMODULE pModule = LoadLibraryW(absolute_library.c_str());
     if (!pModule) {
-        fprintf(stderr, "Could not find 7-zip library at: %s\n", absolute_library.c_str());
+        char utf8_path[4096] = {0};
+        WideCharToMultiByte(CP_UTF8, 0, absolute_library.c_str(), -1, utf8_path, sizeof(utf8_path) - 1, NULL, NULL);
+        fprintf(stderr, "Could not find 7-zip library at: %s\n", utf8_path);
         fflush(stderr);
     }
     return pModule;
